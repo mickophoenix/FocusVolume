@@ -4,6 +4,8 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  xcodeVersion: "15.0"
+  projectFormat: xcode15_0
 
 settings:
   base:
