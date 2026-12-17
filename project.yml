@@ -18,7 +18,6 @@ schemes:
     build:
       targets:
         FocusVolume: all
-        FocusVolumeIntents: all
     run:
       config: Debug
 
@@ -36,26 +35,5 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: FocusVolume
         CODE_SIGN_ENTITLEMENTS: Config/FocusVolume.entitlements
-        ENABLE_APP_SANDBOX: YES
-        CODE_SIGN_STYLE: Automatic
-    dependencies:
-      - target: FocusVolumeIntents
-        embed: true
-
-  FocusVolumeIntents:
-    type: extensionkit-extension
-    platform: macOS
-    sources:
-      - path: Sources/Intents
-      - path: Sources/Shared/OutputVolumeController.swift
-    info:
-      path: Config/FocusVolumeIntents-Info.plist
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mickophoenix.FocusVolume.Intents
-        PRODUCT_NAME: FocusVolumeIntents
-        APPLICATION_EXTENSION_API_ONLY: YES
-        CODE_SIGN_ENTITLEMENTS: Config/FocusVolumeIntents.entitlements
-        SKIP_INSTALL: YES
         ENABLE_APP_SANDBOX: YES
         CODE_SIGN_STYLE: Automatic
