@@ -15,5 +15,14 @@ jobs:
         run: brew install xcodegen
       - name: Generate Xcode project
         run: xcodegen generate
+      - name: Package Xcode project
+        run: ditto -c -k --sequesterRsrc --keepParent FocusVolume.xcodeproj FocusVolume.xcodeproj.zip
+      - name: Upload Xcode project artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FocusVolume-xcodeproj
+          path: FocusVolume.xcodeproj.zip
+          if-no-files-found: error
+          retention-days: 14
       - name: Build
         run: xcodebuild -project FocusVolume.xcodeproj -scheme FocusVolume -configuration Release -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
