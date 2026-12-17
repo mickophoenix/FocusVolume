@@ -18,7 +18,7 @@ xcodegen generate
 open FocusVolume.xcodeproj
 ```
 
-In Xcode, select the **FocusVolume** scheme and run it. Set your Apple Development Team in Signing & Capabilities if Xcode asks for one. For a local build, automatic signing is usually sufficient.
+In Xcode, select the **FocusVolume** scheme and run it. Set an Apple Development Team in Signing & Capabilities if Xcode asks for one. For a local build, automatic signing is usually sufficient.
 
 ## Configure a Focus
 
@@ -28,9 +28,7 @@ In Xcode, select the **FocusVolume** scheme and run it. Set your Apple Developme
 4. Select **FocusVolume** and set **Output volume (%)** to the desired percentage (for example, `20`).
 5. Repeat for each Focus mode that should have its own volume level.
 
-When the Focus filter is enabled, macOS calls `FocusVolumeFocusFilter.perform()` in the App Intents extension. The extension applies the configured percentage through Core Audio, even when the main app isn't open.
-
-Apple documents this lifecycle in [Defining your app's Focus filter](https://developer.apple.com/documentation/appintents/defining-your-app-s-focus-filter) and [App Intents extensions](https://developer.apple.com/documentation/appintents/app-extension).
+The `SetFocusFilterIntent` is part of the main macOS app target. Its App Intents metadata is generated into the app bundle so macOS can discover it in the Focus Filters picker. When a Focus filter is enabled, macOS calls `FocusVolumeFocusFilter.perform()`, which applies the configured percentage through Core Audio.
 
 ## Behavior and limitations
 
@@ -45,15 +43,11 @@ Apple documents this lifecycle in [Defining your app's Focus filter](https://dev
 ```text
 Config/
   FocusVolume.entitlements
-  FocusVolumeIntents-Info.plist
-  FocusVolumeIntents.entitlements
 Sources/
   App/
     FocusVolumeApp.swift
     ContentView.swift
-  Intents/
     FocusVolumeFocusFilter.swift
-    FocusVolumeIntentsExtension.swift
   Shared/
     OutputVolumeController.swift
 project.yml
@@ -61,4 +55,4 @@ project.yml
 
 ## Signing and distribution
 
-The project is configured for local development with App Sandbox enabled. To distribute the app to other Macs, configure your own Apple Developer Team, sign the app and extension, and notarize the resulting app bundle. This repository does not include a signed binary.
+The project is configured for local development with App Sandbox enabled. To distribute the app to other Macs, configure your Apple Developer Team, sign the app, and notarize the resulting app bundle. This repository does not include a signed binary.
